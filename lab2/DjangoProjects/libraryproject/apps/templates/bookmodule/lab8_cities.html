@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %} Students per City {% endblock title %}
+{% block content %}
+<h1>Number of Students in Each City</h1>
+<table border="1">
+    <tr>
+        <th>City</th>
+        <th>Number of students</th>
+    </tr>
+    {% for c in cities %}
+    <tr>
+        <td>{{ c.city }}</td>
+        <td>{{ c.num_students }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}

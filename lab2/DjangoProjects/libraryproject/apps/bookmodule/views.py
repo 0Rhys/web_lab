@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from .models import Book
+from django.db.models import Q, Count, Sum, Avg, Max, Min
+from .models import Book, Address
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -61,3 +62,41 @@ def complex_query(request):
         return render(request, 'bookmodule/bookList.html', {'books': mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+
+# Lab 8
+def lab8_task1(request):
+    # price <= 80
+    mybooks = Book.objects.filter(Q(price__lte = 80))
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+def lab8_task2(request):
+    # edition > 3 AND (title OR author contains 'qu')
+    mybooks = Book.objects.filter(Q(edition__gt = 3) & (Q(title__icontains = 'qu') | Q(author__icontains = 'qu')))
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+def lab8_task3(request):
+    # edition NOT > 3 AND (title OR author does NOT contain 'qu')
+    mybooks = Book.objects.filter(~Q(edition__gt = 3) & (~Q(title__icontains = 'qu') | ~Q(author__icontains = 'qu')))
+    # the exact logical opposite of task 2 would be:
+    # Book.objects.filter(~(Q(edition__gt = 3) & (Q(title__icontains = 'qu') | Q(author__icontains = 'qu'))))
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+def lab8_task4(request):
+    # order by title (A -> Z)
+    mybooks = Book.objects.order_by('title')
+    return render(request, 'bookmodule/bookList.html', {'books': mybooks})
+
+def lab8_task5(request):
+    stats = Book.objects.aggregate(
+        count = Count('id'),
+        total = Sum('price'),
+        average = Avg('price'),
+        maximum = Max('price'),
+        minimum = Min('price'),
+    )
+    return render(request, 'bookmodule/lab8_stats.html', {'stats': stats})
+
+def lab8_task7(request):
+    # number of students in each city
+    cities = Address.objects.annotate(num_students = Count('student'))
+    return render(request, 'bookmodule/lab8_cities.html', {'cities': cities})
