@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %} Filtered Book Count {% endblock title %}
+{% block content %}
+<h1>Books per Publisher (price &gt; 50, 1 &le; quantity &lt; 5)</h1>
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Number of books</th>
+    </tr>
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.num_books }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}

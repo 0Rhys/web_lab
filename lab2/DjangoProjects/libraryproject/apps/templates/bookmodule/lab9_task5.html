@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %} Highly Rated Books {% endblock title %}
+{% block content %}
+<h1>Highly Rated Books (rating 4 or more) per Publisher</h1>
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Number of highly rated books</th>
+    </tr>
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.high_rated }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}

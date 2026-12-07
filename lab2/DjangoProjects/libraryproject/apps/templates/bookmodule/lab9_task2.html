@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %} Publishers Stock {% endblock title %}
+{% block content %}
+<h1>Total Book Stock of Each Publisher</h1>
+<table border="1">
+    <tr>
+        <th>Publisher</th>
+        <th>Location</th>
+        <th>Total stock</th>
+    </tr>
+    {% for p in publishers %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.location }}</td>
+        <td>{{ p.total_stock|default:0 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}
